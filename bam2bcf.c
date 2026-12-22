@@ -1162,7 +1162,8 @@ int bcf_call_combine(int n, const bcf_callret1_t *calls, bcf_callaux_t *bca, int
     if ( bca->fmt_flag & B2B_INFO_FS )
     {
         double left,right,two;
-        call->strand_bias = kt_fisher_exact(call->anno[0], call->anno[1], call->anno[2], call->anno[3], &left, &right, &two);
+        kt_fisher_exact(call->anno[0], call->anno[1], call->anno[2], call->anno[3], &left, &right, &two);
+        call->strand_bias = two;
     }
     if ( bca->fmt_flag & B2B_INFO_SGB ) calc_SegBias(calls, call);
 
