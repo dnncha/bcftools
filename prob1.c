@@ -41,7 +41,7 @@ void bcf_p1_indel_prior(bcf_p1aux_t *ma, double x)
     int i;
     for (i = 0; i < ma->M; ++i)
         ma->phi_indel[i] = ma->phi[i] * x;
-    ma->phi_indel[ma->M] = 1. - ma->phi[ma->M] * x;
+    ma->phi_indel[ma->M] = 1. - (1. - ma->phi[ma->M]) * x;
 }
 
 static void init_prior(int type, double theta, int M, double *phi)
